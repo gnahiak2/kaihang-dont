@@ -2,6 +2,7 @@ import os
 import re
 import threading
 import time
+import urllib.error
 import urllib.request
 import dotenv
 
@@ -43,6 +44,14 @@ def push_monitor(client, push_url):
                 time.sleep(60)
             else:
                 time.sleep(5)
+        except urllib.error.HTTPError as e:
+            # the url has a secret token in it, never log the url or the message
+            try:
+                body = e.read().decode(errors="replace")[:200]
+            except Exception:
+                body = ""
+            app.logger.warning(f"push monitor got HTTP {e.code} {e.reason} body={body}")
+            time.sleep(60)
         except Exception as e:
             # the url has a secret token in it, never log the url or the message
             app.logger.warning(f"push monitor failed: {type(e).__name__}")
