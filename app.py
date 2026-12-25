@@ -30,6 +30,10 @@ def singapore(event, say, logger):
     # reply in the thread if the message was in one, otherwise in the channel
     say(text='kaihang dont', thread_ts=event.get('thread_ts'))
 
+@app.event("message")
+def ignore_other_messages():
+    pass
+
 def push_monitor(push_url):
     # ping the uptime monitor only while slack accepts our token.
     # this doesn't prove slack can reach our request url
