@@ -13,4 +13,4 @@ USER nobody
 
 EXPOSE 8000
 
-CMD ["gunicorn", "app:flask_app", "--bind", "0.0.0.0:8000", "--workers", "1", "--threads", "8"]
+CMD ["gunicorn", "app:flask_app", "--bind", "0.0.0.0:8000", "--workers", "1", "--threads", "8", "--no-control-socket"]
